@@ -55,6 +55,7 @@
   function fillLetter(el, list, withSig) {
     if (!el) return;
     el.innerHTML = list.map(function (t) { return '<p>' + t + '</p>'; }).join('') + (withSig ? sig : '');
+    el.classList.toggle('note__body--lead', !withSig);
   }
   fillLetter(document.querySelector('[data-letter="1"]'), part1, false);
   fillLetter(document.querySelector('[data-letter="2"]'), part2, true);
