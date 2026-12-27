@@ -192,7 +192,6 @@ body {
   width: clamp(104px, 32vw, 150px);
   height: auto;
   margin-bottom: -4px;
-  mix-blend-mode: multiply;
   filter: drop-shadow(0 6px 8px rgba(120,50,60,.16));
 }
 .cat--peek { transform: rotate(4deg); }
@@ -340,7 +339,7 @@ body {
   transition: transform .18s ease;
 }
 .gift:active { transform: scale(.97); }
-.gift img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.gift img { display: block; width: 100%; height: auto; }
 
 /* ---------- short phones ---------- */
 @media (max-height: 700px) {
