@@ -106,6 +106,10 @@ window.CONFIG = {
       ask: 'obviously, sorry',
       next: 'okay okay, next'
     },
+    prank: {
+      label: "don't touch",
+      reply: "I knew it. You never listen. 😂 That's exactly why I miss you."
+    },
     close: {
       heading: 'GO BE GREAT',
       line1: 'I will keep the chai hot and your seat empty.',

@@ -8,11 +8,12 @@
   var muted = false;
   var sounds = {
     tap: new Audio('assets/audio/tap.mp3'),
-    pop: new Audio('assets/audio/pop.mp3')
+    pop: new Audio('assets/audio/pop.mp3'),
+    tease: new Audio('assets/audio/tease.mp3')
   };
   Object.keys(sounds).forEach(function (k) {
     sounds[k].preload = 'auto';
-    sounds[k].volume = k === 'pop' ? 0.28 : 0.22;
+    sounds[k].volume = k === 'pop' ? 0.28 : (k === 'tease' ? 0.3 : 0.22);
   });
   function play(name) {
     if (muted) return;
@@ -129,6 +130,33 @@
     });
   }
   paintQuiz();
+
+  /* ---------- the don't-touch tag ---------- */
+  function hearts(el) {
+    var r = el.getBoundingClientRect();
+    for (var i = 0; i < 7; i++) {
+      var h = document.createElement('span');
+      h.className = 'heart-pop';
+      h.textContent = '\u2665';
+      h.style.left = (r.left + r.width / 2) + 'px';
+      h.style.top = (r.top + r.height / 2) + 'px';
+      h.style.setProperty('--dx', (Math.random() * 92 - 46).toFixed(0) + 'px');
+      h.style.animationDelay = (i * 28) + 'ms';
+      document.body.appendChild(h);
+      (function (node) { setTimeout(function () { node.remove(); }, 1250); })(h);
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-prank]'), function (wrap) {
+    var btn = wrap.querySelector('.tag');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = wrap.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      play('tease');
+      hearts(btn);
+    });
+  });
 
   /* ---------- start ---------- */
   var first = screenEl('opener');

@@ -74,6 +74,14 @@
         <p class="script script--soft" data-bind="greet.line2"></p>
         <button class="pill" type="button" data-go="envelope" data-bind="greet.button"></button>
       </div>
+    
+      <div class="tagwrap" data-prank>
+        <p class="tag__reply" data-bind="prank.reply" aria-live="polite"></p>
+        <button class="tag" type="button" aria-expanded="false">
+          <span class="tag__tape" aria-hidden="true"></span>
+          <span class="tag__text" data-bind="prank.label"></span>
+        </button>
+      </div>
     </section>
 
     <!-- 5. envelope -->
@@ -92,6 +100,14 @@
         <h1 class="display display--sm" data-bind="envelope.heading"></h1>
         <p class="script" data-bind="envelope.line"></p>
         <button class="pill" type="button" data-go="letter1" data-bind="envelope.button"></button>
+      </div>
+    
+      <div class="tagwrap" data-prank>
+        <p class="tag__reply" data-bind="prank.reply" aria-live="polite"></p>
+        <button class="tag" type="button" aria-expanded="false">
+          <span class="tag__tape" aria-hidden="true"></span>
+          <span class="tag__text" data-bind="prank.label"></span>
+        </button>
       </div>
     </section>
 
