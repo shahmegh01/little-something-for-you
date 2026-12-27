@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#B23A55">
+<meta name="robots" content="noindex, nofollow">
+<title>for you</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<svg class="svgdefs" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="paperClip" clipPathUnits="objectBoundingBox">
+      <path d="M0.30,0.02 L0.90,0.02 Q0.98,0.02 0.98,0.09 L0.98,0.68 C0.98,0.81 0.88,0.77 0.86,0.85 C0.84,0.94 0.74,0.98 0.60,0.98 L0.09,0.98 Q0.02,0.98 0.02,0.91 L0.02,0.27 C0.02,0.15 0.12,0.19 0.14,0.11 C0.16,0.03 0.22,0.02 0.30,0.02 Z"/>
+    </clipPath>
+    <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0.30 C0.5,0.15 0.35,0.06 0.23,0.11 C0.05,0.18 0.03,0.42 0.14,0.56 C0.25,0.71 0.39,0.82 0.5,0.96 C0.61,0.82 0.75,0.71 0.86,0.56 C0.97,0.42 0.95,0.18 0.77,0.11 C0.65,0.06 0.5,0.15 0.5,0.30 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<div class="stage">
+  <div class="mat" aria-hidden="true"></div>
+  <div class="paper" id="paper" aria-hidden="true"></div>
+
+  <button class="mute" id="mute" type="button" aria-label="Turn sound off" aria-pressed="true">
+    <span class="mute__on">&#9834;</span><span class="mute__off">&#10005;</span>
+  </button>
+
+  <main class="screens" id="screens">
+
+    <!-- 1. opener -->
+    <section class="screen" data-screen="opener">
+      <div class="card">
+        <img class="cat cat--peek" src="assets/img/cat-peek.webp" alt="" width="140" height="140">
+        <h1 class="display" data-bind="opener.heading"></h1>
+        <p class="script" data-bind="opener.line1"></p>
+        <p class="script script--soft" data-bind="opener.line2"></p>
+        <div class="row">
+          <button class="pill" type="button" data-go="yes" data-bind="opener.yes"></button>
+          <button class="pill pill--alt" type="button" data-go="no" data-bind="opener.no"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. the No branch -->
+    <section class="screen" data-screen="no">
+      <div class="card">
+        <img class="cat" src="assets/img/cat-grumpy.webp" alt="" width="150" height="150">
+        <h1 class="display display--sm" data-bind="no.heading"></h1>
+        <p class="script" data-bind="no.line"></p>
+        <button class="pill" type="button" data-go="opener" data-bind="no.button"></button>
+      </div>
+    </section>
+
+    <!-- 3. the Yes branch -->
+    <section class="screen" data-screen="yes">
+      <div class="card">
+        <img class="cat" src="assets/img/cat-happy.webp" alt="" width="150" height="150">
+        <h1 class="display display--sm" data-bind="yes.heading"></h1>
+        <p class="script" data-bind="yes.line"></p>
+        <button class="pill" type="button" data-go="greet" data-bind="yes.button"></button>
+      </div>
+    </section>
+
+    <!-- 4. greeting -->
+    <section class="screen" data-screen="greet">
+      <div class="card">
+        <h1 class="display" data-bind="greet.heading"></h1>
+        <p class="script" data-bind="greet.line1"></p>
+        <p class="script script--soft" data-bind="greet.line2"></p>
+        <button class="pill" type="button" data-go="envelope" data-bind="greet.button"></button>
+      </div>
+    </section>
+
+    <!-- 5. envelope -->
+    <section class="screen" data-screen="envelope">
+      <div class="card">
+        <div class="env" id="env">
+          <svg viewBox="0 0 220 150" aria-hidden="true">
+            <rect x="8" y="18" width="204" height="124" rx="10" fill="#F7E6D6" stroke="#C0798C" stroke-width="3"/>
+            <path d="M8 28 L110 92 L212 28" fill="none" stroke="#C0798C" stroke-width="3"/>
+            <path d="M8 132 L84 74 M212 132 L136 74" fill="none" stroke="#D9A7B4" stroke-width="2.5"/>
+            <rect x="96" y="10" width="28" height="132" fill="#D2677F" opacity=".9"/>
+            <circle cx="110" cy="92" r="17" fill="#B23A55"/>
+            <path d="M110 84 l3 6 6 .8 -4.5 4.3 1.1 6 -5.6 -3 -5.6 3 1.1 -6 -4.5 -4.3 6 -.8 z" fill="#F7D9DF"/>
+          </svg>
+        </div>
+        <h1 class="display display--sm" data-bind="envelope.heading"></h1>
+        <p class="script" data-bind="envelope.line"></p>
+        <button class="pill" type="button" data-go="letter1" data-bind="envelope.button"></button>
+      </div>
+    </section>
+
+    <!-- 6. letter, part one -->
+    <section class="screen" data-screen="letter1">
+      <div class="card">
+        <div class="note">
+          <span class="note__ribbon" aria-hidden="true"></span>
+          <div class="note__body" data-letter="1"></div>
+        </div>
+        <button class="pill" type="button" data-go="letter2" data-bind="letter1.button"></button>
+      </div>
+    </section>
+
+    <!-- 7. letter, part two + charms -->
+    <section class="screen" data-screen="letter2">
+      <div class="card">
+        <div class="note note--tight">
+          <div class="note__body" data-letter="2"></div>
+        </div>
+        <div class="charms">
+          <figure class="charm">
+            <div class="charm__frame">
+              <img data-photo="charm1" alt="">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50,30 C50,15 35,6 23,11 C5,18 3,42 14,56 C25,71 39,82 50,96 C61,82 75,71 86,56 C97,42 95,18 77,11 C65,6 50,15 50,30 Z" fill="none" stroke="#C79A5C" stroke-width="3.5"/></svg>
+            </div>
+            <figcaption data-caption="charm1"></figcaption>
+          </figure>
+          <figure class="charm charm--tilt">
+            <div class="charm__frame">
+              <img data-photo="charm2" alt="">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50,30 C50,15 35,6 23,11 C5,18 3,42 14,56 C25,71 39,82 50,96 C61,82 75,71 86,56 C97,42 95,18 77,11 C65,6 50,15 50,30 Z" fill="none" stroke="#C79A5C" stroke-width="3.5"/></svg>
+            </div>
+            <figcaption data-caption="charm2"></figcaption>
+          </figure>
+        </div>
+        <button class="pill" type="button" data-go="wall" data-bind="letter2.button"></button>
+      </div>
+    </section>
+
+    <!-- 8. polaroid wall -->
+    <section class="screen screen--wall" data-screen="wall">
+      <div class="card">
+        <div class="wall" id="wall">
+          <span class="wall__string" aria-hidden="true"></span>
+          <!-- polaroids are built by app.js from config.photos.wall -->
+        </div>
+        <h1 class="display display--sm display--light" data-bind="wall.heading"></h1>
+        <button class="pill pill--light" type="button" data-go="gift" data-bind="wall.button"></button>
+      </div>
+    </section>
+
+    <!-- 9. gift -->
+    <section class="screen" data-screen="gift">
+      <div class="card">
+        <h1 class="display display--sm" data-bind="gift.heading"></h1>
+        <button class="gift" type="button" data-go="quiz" aria-label="Open the gift">
+          <img src="assets/img/gift.webp" alt="" width="220" height="220">
+        </button>
+        <p class="script" data-bind="gift.line"></p>
+        <button class="pill" type="button" data-go="quiz" data-bind="gift.button"></button>
+      </div>
+    </section>
+
+    <!-- 10. the joke -->
+    <section class="screen" data-screen="quiz">
+      <div class="card">
+        <img class="cat cat--small" src="assets/img/cat-peek.webp" alt="" width="110" height="110">
+        <h1 class="display display--sm" data-bind="quiz.heading"></h1>
+        <p class="script" data-quiz-line></p>
+        <button class="pill" type="button" data-quiz-btn></button>
+      </div>
+    </section>
+
+    <!-- 11. close -->
+    <section class="screen" data-screen="close">
+      <div class="card">
+        <img class="cat cat--small" src="assets/img/cat-happy.webp" alt="" width="120" height="120">
+        <h1 class="display" data-bind="close.heading"></h1>
+        <p class="script" data-bind="close.line1"></p>
+        <p class="script script--soft" data-bind="close.line2"></p>
+        <p class="sign" data-bind="close.signature"></p>
+        <button class="pill pill--alt" type="button" data-go="opener" data-bind="close.button"></button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
