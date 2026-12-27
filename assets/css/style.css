@@ -287,8 +287,8 @@ body {
 .wall__string {
   position: absolute;
   top: 0;
-  left: -6%;
-  width: 112%;
+  left: -3%;
+  width: 106%;
   height: 42px;
 }
 
