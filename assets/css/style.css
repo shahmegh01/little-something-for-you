@@ -53,8 +53,8 @@ body {
 /* ---------- sound ---------- */
 .mute {
   position: absolute;
-  top: calc(env(safe-area-inset-top, 0px) + 40px);
-  right: 24px;
+  top: calc(env(safe-area-inset-top, 0px) + 38px);
+  right: 40px;
   z-index: 30;
   width: 44px;
   height: 44px;
@@ -357,7 +357,7 @@ body {
 /* ---------- the "don't touch" tag ---------- */
 .tagwrap {
   position: absolute;
-  top: max(8%, 76px);
+  top: max(10%, 100px);
   right: 5%;
   z-index: 8;
   display: flex;
